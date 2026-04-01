@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H-1B Plan B Wizard | Find Your Alternative Visa Path</title>
+    <meta name="description" content="Didn't get selected in the H-1B lottery? Answer 7 questions to discover your best alternative visa pathway: O-1A, EB-1A, L-1A, E-2, or EB-2 NIW.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .question-number {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .option-icon {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option.selected .option-icon {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .option.selected .option-icon::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        button {
+            font-family: inherit;
+            padding: 0.875rem 1.5rem;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-primary:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        /* Results */
+        .results {
+            display: none;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .visa-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .visa-card {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .visa-card.best {
+            border-color: var(--success);
+            background: #f0fdf4;
+        }
+
+        .visa-card.good {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .visa-card.possible {
+            border-color: var(--warning);
+            background: #fffbeb;
+        }
+
+        .visa-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .visa-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .visa-match {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .visa-card.best .visa-match {
+            background: var(--success);
+            color: white;
+        }
+
+        .visa-card.good .visa-match {
+            background: var(--primary);
+            color: white;
+        }
+
+        .visa-card.possible .visa-match {
+            background: var(--warning);
+            color: white;
+        }
+
+        .visa-desc {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .visa-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .feature-tag {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            margin-top: 2rem;
+        }
+
+        .cta-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-text {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 0.875rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .email-btn {
+            background: white;
+            color: var(--primary);
+            padding: 0.875rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .email-btn:hover {
+            background: #f8fafc;
+        }
+
+        .success-message {
+            display: none;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 1rem; }
+            h1 { font-size: 1.5rem; }
+            .card { padding: 1.5rem; }
+            .email-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">
+                <span>🎰</span>
+                <span>H-1B Lottery 2026 - Filing Opens April 1</span>
+            </div>
+            <h1>H-1B Plan B Wizard</h1>
+            <p class="subtitle">Didn't get selected? Find your best alternative visa path in 2 minutes.</p>
+        </header>
+
+        <div class="card" id="quiz-card">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress" style="width: 14.3%"></div>
+            </div>
+            
+            <div id="question-container">
+                <!-- Questions rendered here -->
+            </div>
+
+            <div class="buttons">
+                <button class="btn-secondary" id="back-btn" style="display: none" onclick="prevQuestion()">← Back</button>
+                <button class="btn-primary" id="next-btn" disabled onclick="nextQuestion()">Next →</button>
+            </div>
+        </div>
+
+        <div class="results" id="results">
+            <div class="card">
+                <div class="result-header">
+                    <h2 class="result-title">🎯 Your Best Visa Alternatives</h2>
+                    <p class="subtitle" id="result-subtitle">Based on your profile, here are your recommended paths:</p>
+                </div>
+                
+                <div class="visa-cards" id="visa-cards">
+                    <!-- Results rendered here -->
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <h3 class="cta-title">📄 Get Your Personalized Visa Roadmap</h3>
+                <p class="cta-text">Receive a detailed PDF with step-by-step guidance for your recommended visa pathway.</p>
+                <div class="email-form" id="email-form">
+                    <input type="email" class="email-input" id="email-input" placeholder="Enter your email">
+                    <button class="email-btn" onclick="submitEmail()">Get Free Guide</button>
+                </div>
+                <div class="success-message" id="success-message">
+                    ✅ Check your inbox! Your personalized roadmap is on its way.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built by <a href="https://opensphere.ai">OpenSphere</a> • Not legal advice</p>
+            <p>Based on current USCIS guidelines as of April 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 'achievements',
+                question: 'Do you have any of these achievements?',
+                options: [
+                    { value: 'extraordinary', text: 'Awards, patents, press coverage, or published research', points: { o1a: 3, eb1a: 3, niw: 2 } },
+                    { value: 'senior', text: 'Senior role (Director+) at a company', points: { l1a: 3, o1a: 2, eb1a: 2 } },
+                    { value: 'founder', text: 'Founded or co-founded a company', points: { o1a: 3, eb1a: 3, e2: 2 } },
+                    { value: 'none', text: 'None of the above', points: {} }
+                ]
+            },
+            {
+                id: 'experience',
+                question: 'How many years of professional experience do you have?',
+                options: [
+                    { value: '10plus', text: '10+ years', points: { eb1a: 2, o1a: 2, l1a: 2 } },
+                    { value: '5to10', text: '5-10 years', points: { o1a: 1, niw: 2 } },
+                    { value: '3to5', text: '3-5 years', points: { niw: 1 } },
+                    { value: 'less3', text: 'Less than 3 years', points: {} }
+                ]
+            },
+            {
+                id: 'salary',
+                question: 'What is your current or most recent base salary (USD)?',
+                options: [
+                    { value: '200k', text: '$200,000+ per year', points: { o1a: 2, eb1a: 2, l1a: 1 } },
+                    { value: '150k', text: '$150,000 - $199,999', points: { o1a: 1, eb1a: 1 } },
+                    { value: '100k', text: '$100,000 - $149,999', points: { niw: 1 } },
+                    { value: 'under100', text: 'Under $100,000', points: {} }
+                ]
+            },
+            {
+                id: 'investment',
+                question: 'Do you have funds available to invest in a US business?',
+                options: [
+                    { value: '100k', text: '$100,000+ available', points: { e2: 3 } },
+                    { value: '50k', text: '$50,000 - $99,999', points: { e2: 1 } },
+                    { value: 'some', text: 'Some funds, but less than $50K', points: {} },
+                    { value: 'none', text: 'Not planning to invest', points: {} }
+                ]
+            },
+            {
+                id: 'employer',
+                question: 'What is your current employer situation?',
+                options: [
+                    { value: 'multinational', text: 'Working for a multinational company', points: { l1a: 3 } },
+                    { value: 'startup', text: 'Working for a startup', points: { o1a: 1 } },
+                    { value: 'self', text: 'Self-employed or founder', points: { o1a: 2, eb1a: 2, e2: 1 } },
+                    { value: 'other', text: 'Other', points: {} }
+                ]
+            },
+            {
+                id: 'national_interest',
+                question: 'Does your work benefit the US in any of these areas?',
+                options: [
+                    { value: 'tech', text: 'Technology, AI, or cybersecurity', points: { niw: 3, o1a: 1 } },
+                    { value: 'health', text: 'Healthcare, research, or medicine', points: { niw: 3, eb1a: 1 } },
+                    { value: 'education', text: 'Education or STEM research', points: { niw: 2 } },
+                    { value: 'other', text: 'Other industry', points: { niw: 1 } }
+                ]
+            },
+            {
+                id: 'timeline',
+                question: 'How quickly do you need to start working in the US?',
+                options: [
+                    { value: 'urgent', text: 'Within 3 months (urgent)', points: { o1a: 2 } },
+                    { value: 'soon', text: '3-6 months', points: { o1a: 1, l1a: 1 } },
+                    { value: 'flexible', text: '6-12 months', points: { eb1a: 1, niw: 1 } },
+                    { value: 'patient', text: 'I can wait 12+ months', points: { eb1a: 2, niw: 2 } }
+                ]
+            }
+        ];
+
+        const visaInfo = {
+            o1a: {
+                name: 'O-1A Visa',
+                desc: 'For individuals with extraordinary ability in sciences, business, or athletics. No lottery, no cap.',
+                features: ['15-day premium processing', 'No annual cap', '3-year validity', 'Self-petition possible']
+            },
+            eb1a: {
+                name: 'EB-1A Green Card',
+                desc: 'Employment-based green card for extraordinary ability. Skip the H-1B queue entirely.',
+                features: ['Direct to green card', 'No labor certification', 'Self-petition allowed', '~18 month timeline']
+            },
+            l1a: {
+                name: 'L-1A Visa',
+                desc: 'Intracompany transfer for managers/executives. Requires 1 year with a multinational company.',
+                features: ['Up to 7 years', 'Path to EB-1C green card', 'Dual intent', 'Spouse can work']
+            },
+            e2: {
+                name: 'E-2 Treaty Investor',
+                desc: 'For entrepreneurs investing $100K+ in a US business. Available for 80+ treaty countries.',
+                features: ['Renewable indefinitely', 'Start your own company', 'Spouse can work', 'Fast processing']
+            },
+            niw: {
+                name: 'EB-2 NIW',
+                desc: 'National Interest Waiver for professionals whose work benefits the United States.',
+                features: ['No job offer required', 'Self-petition allowed', 'STEM-friendly', 'No labor certification']
+            }
+        };
+
+        let currentQuestion = 0;
+        let answers = {};
+        let scores = { o1a: 0, eb1a: 0, l1a: 0, e2: 0, niw: 0 };
+
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            const selectedAnswer = answers[q.id];
+            
+            let html = `
+                <div class="question-number">Question ${currentQuestion + 1} of ${questions.length}</div>
+                <div class="question-text">${q.question}</div>
+                <div class="options">
+            `;
+            
+            q.options.forEach((opt, i) => {
+                const selected = selectedAnswer === opt.value ? 'selected' : '';
+                html += `
+                    <div class="option ${selected}" onclick="selectOption('${q.id}', '${opt.value}', ${i})">
+                        <div class="option-icon"></div>
+                        <div class="option-text">${opt.text}</div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            document.getElementById('question-container').innerHTML = html;
+            
+            // Update progress
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+            
+            // Update buttons
+            document.getElementById('back-btn').style.display = currentQuestion > 0 ? 'block' : 'none';
+            document.getElementById('next-btn').disabled = !selectedAnswer;
+            document.getElementById('next-btn').textContent = currentQuestion === questions.length - 1 ? 'See Results →' : 'Next →';
+        }
+
+        function selectOption(questionId, value, optionIndex) {
+            answers[questionId] = value;
+            
+            // Update visual selection
+            document.querySelectorAll('.option').forEach((opt, i) => {
+                opt.classList.toggle('selected', i === optionIndex);
+            });
+            
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        function nextQuestion() {
+            // Calculate scores for current question
+            const q = questions[currentQuestion];
+            const answer = answers[q.id];
+            const option = q.options.find(o => o.value === answer);
+            
+            if (option && option.points) {
+                Object.entries(option.points).forEach(([visa, points]) => {
+                    scores[visa] += points;
+                });
+            }
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                // Subtract scores for current question
+                const q = questions[currentQuestion];
+                const answer = answers[q.id];
+                const option = q.options.find(o => o.value === answer);
+                
+                if (option && option.points) {
+                    Object.entries(option.points).forEach(([visa, points]) => {
+                        scores[visa] -= points;
+                    });
+                }
+                
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-card').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            // Sort visas by score
+            const sortedVisas = Object.entries(scores)
+                .sort((a, b) => b[1] - a[1])
+                .filter(([visa, score]) => score > 0);
+            
+            let html = '';
+            sortedVisas.forEach(([visa, score], index) => {
+                const info = visaInfo[visa];
+                const maxScore = 10; // approximate max possible score
+                const matchPercent = Math.min(Math.round((score / maxScore) * 100), 95);
+                
+                let cardClass = 'possible';
+                let matchText = 'Possible Match';
+                
+                if (index === 0 && score >= 5) {
+                    cardClass = 'best';
+                    matchText = 'Best Match';
+                } else if (score >= 4) {
+                    cardClass = 'good';
+                    matchText = 'Good Match';
+                }
+                
+                html += `
+                    <div class="visa-card ${cardClass}">
+                        <div class="visa-header">
+                            <div class="visa-name">${info.name}</div>
+                            <div class="visa-match">${matchText}</div>
+                        </div>
+                        <p class="visa-desc">${info.desc}</p>
+                        <div class="visa-features">
+                            ${info.features.map(f => `<span class="feature-tag">✓ ${f}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            if (sortedVisas.length === 0) {
+                html = `
+                    <div class="visa-card">
+                        <p>Based on your answers, you may need additional qualifications before pursuing these visa alternatives. Consider building your profile through achievements, leadership roles, or investment capital.</p>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('visa-cards').innerHTML = html;
+        }
+
+        function submitEmail() {
+            const email = document.getElementById('email-input').value;
+            if (email && email.includes('@')) {
+                // In production, this would send to a backend
+                console.log('Email submitted:', email, 'Scores:', scores);
+                
+                document.getElementById('email-form').style.display = 'none';
+                document.getElementById('success-message').style.display = 'block';
+                
+                // Track conversion
+                if (typeof gtag === 'function') {
+                    gtag('event', 'lead_capture', { email: email });
+                }
+            } else {
+                alert('Please enter a valid email address');
+            }
+        }
+
+        // Initialize
+        renderQuestion();
+    </script>
+</body>
+</html>
